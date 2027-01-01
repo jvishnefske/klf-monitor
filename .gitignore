@@ -3,3 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+
+# Test and fuzz output
+.coverage
+coverage.xml
+fuzz/work/
+fuzz/artifacts/
