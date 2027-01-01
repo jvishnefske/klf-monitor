@@ -1,5 +1,9 @@
 [run]
 relative_files = True
 branch = True
-source = .
-omit = tests/*
+# The display's own modules; tests/ is test code. Listing them keeps out the
+# shibokensupport modules that PySide6 loads from inside its binary.
+include =
+    klf_monitor.py
+    klf_schedule.py
+    main.py

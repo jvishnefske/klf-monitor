@@ -87,10 +87,9 @@ def test_the_latest_start_shows_in_any_time_zone(monkeypatch, zone):
 
 
 def test_parse_reports_the_line_number():
+    lines = ["# a\n", *schedule((1, "200", "a", "b")), "\tx\t200\ta\tb\n"]
     with pytest.raises(km.ScheduleError, match="^line 3: "):
-        km.parse_schedule(
-            ["# a\n", *schedule((1, "200", "a", "b")), "\tx\t200\ta\tb\n"]
-        )
+        km.parse_schedule(lines)
 
 
 def test_the_shipped_schedule_loads():
@@ -150,8 +149,9 @@ def test_load_window_builds_the_designed_labels(qapp):
 
 
 def test_load_window_reports_a_missing_file(qapp, tmp_path):
+    missing = tmp_path / "missing.ui"
     with pytest.raises(OSError, match="can't open"):
-        km.load_window(tmp_path / "missing.ui")
+        km.load_window(missing)
 
 
 def test_load_window_reports_a_file_that_is_not_a_ui(qapp, tmp_path):
@@ -238,8 +238,9 @@ def test_tick_without_logos_does_not_fail(window):
 
 
 def test_monitor_needs_the_room_labels(qapp):
+    empty = QMainWindow()
     with pytest.raises(LookupError, match="room200title"):
-        km.Monitor(QMainWindow(), [], [])
+        km.Monitor(empty, [], [])
 
 
 def test_start_ticks_once_a_second(window):
@@ -267,8 +268,9 @@ def test_main_loads_everything_and_runs_the_event_loop(qapp, monkeypatch, capsys
 def test_main_py_exits_with_mains_status(monkeypatch):
     monkeypatch.setattr(km, "main", lambda: 3)
     monkeypatch.setattr(sys, "argv", ["main.py"])
+    script = str(REPO / "main.py")
     with pytest.raises(SystemExit) as stop:
-        runpy.run_path(str(REPO / "main.py"), run_name="__main__")
+        runpy.run_path(script, run_name="__main__")
     assert stop.value.code == 3
 
 

@@ -5,8 +5,8 @@ session, and a rotating sponsor logo.
 
 ## Run
 
-    python3 -m pip install -r requirements.txt   # PySide6 (Qt 6)
-    python3 main.py
+    uv sync --no-dev   # PySide6 (Qt 6), the versions in uv.lock
+    uv run python main.py
 
 `run.sh` starts it on the Raspberry Pi. The window layout is `MainWindow.ui`, loaded at
 run time, so it can be edited in Qt Designer without a code generation step. The talks
