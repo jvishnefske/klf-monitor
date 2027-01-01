@@ -1,0 +1,10 @@
+[run]
+relative_files = True
+branch = True
+source = .
+# tests/ is test code. shibokensupport and signature_bootstrap.py are loaded by
+# PySide6 from inside its binary, so they have no source file to report.
+omit =
+    tests/*
+    shibokensupport/*
+    signature_bootstrap.py
